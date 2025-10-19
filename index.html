@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mobile User</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="page">
+    <form class="card" novalidate>
+      <h1 class="title">Mobile User</h1>
+
+      <div class="grid">
+        <label class="field">
+          <span>الاسم الكامل</span>
+          <input type="text" name="full_name" placeholder="اكتب اسمك" required />
+        </label>
+
+        <label class="field">
+          <span>رقم الجوال</span>
+          <input type="tel" name="phone" placeholder="05xxxxxxxx" pattern="^0?5[0-9]{8}$" required />
+          <small class="hint">يبدأ بـ 05 ويتكوّن من 10 أرقام</small>
+        </label>
+
+        <label class="field">
+          <span>البريد الإلكتروني</span>
+          <input type="email" name="email" placeholder="name@example.com" required />
+        </label>
+
+        <label class="field">
+          <span>تاريخ الميلاد</span>
+          <input type="date" name="dob" required />
+        </label>
+
+        <fieldset class="field fieldset">
+          <legend>النوع</legend>
+          <label class="radio">
+            <input type="radio" name="gender" value="male" required />
+            <span>ذكر</span>
+          </label>
+          <label class="radio">
+            <input type="radio" name="gender" value="female" />
+            <span>أنثى</span>
+          </label>
+        </fieldset>
+
+        <label class="field">
+          <span>الدولة</span>
+          <select name="country" required>
+            <option value="" selected hidden>اختر الدولة</option>
+            <option value="sa">السعودية</option>
+            <option value="ae">الإمارات</option>
+            <option value="kw">الكويت</option>
+            <option value="bh">البحرين</option>
+            <option value="qa">قطر</option>
+            <option value="om">عُمان</option>
+          </select>
+        </label>
+
+        <label class="field col-span-2">
+          <span>العنوان</span>
+          <textarea name="address" rows="3" placeholder="المدينة، الحي، الشارع"></textarea>
+        </label>
+
+        <label class="checkbox col-span-2">
+          <input type="checkbox" name="terms" required />
+          <span>أتعهد بصحة البيانات وأوافق على الشروط.</span>
+        </label>
+      </div>
+
+      <div class="actions">
+        <button type="submit" class="btn primary">إرسال</button>
+        <button type="reset" class="btn ghost">مسح</button>
+      </div>
+    </form>
+  </main>
+
+  <script>
+    // لمسة بسيطة للتحقق بدون مكتبات
+    const form = document.querySelector('form');
+    form.addEventListener('submit', (e) => {
+      if (!form.checkValidity()) {
+        e.preventDefault();
+        form.querySelectorAll(':invalid')[0]?.focus();
+      }
+    });
+  </script>
+</body>
+</html>
